@@ -815,9 +815,6 @@
             // setting that the tile has an input event
             tile.inputEnabled = true
 
-            // setting that the mouse cursor must be displayed when mouse over
-            tile.input.useHandCursor = true
-
             // checking the i value for setting the floor number
             if (i >= 57) {
               tile.floor = 0
@@ -844,6 +841,20 @@
 
             // updating the tile reference value
             tileLayoutIndex = tileLayoutIndex + 1
+          }
+
+          // setting which tiles must display the hand cursor when mouse over
+          this.updateTilesCursor()
+        },
+
+        updateTilesCursor: function updateTilesCursor() {
+          // looping all the tiles
+          for (var i = 0; i < this.tilesGroup.length; i++) {
+            // getting the tile
+            var tile = this.tilesGroup.children[i]
+
+            // the hand cursor must be displayed only if the tile can be selected
+            tile.input.useHandCursor = this.canBeSelected(tile)
           }
         },
 
@@ -899,6 +910,9 @@
                 // destroying the tiles
                 tile.destroy()
                 this.lastTile.destroy()
+
+                // updating which tiles must display the hand cursor
+                this.updateTilesCursor()
 
                 // checking the game status
                 this.checkGameStatus()
